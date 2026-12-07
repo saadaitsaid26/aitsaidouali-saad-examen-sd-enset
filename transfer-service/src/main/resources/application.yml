@@ -4,10 +4,31 @@ server:
 spring:
   application:
     name: transfer-service
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:banking}?currentSchema=transfer
+    username: ${POSTGRES_USER:banking}
+    password: ${POSTGRES_PASSWORD:banking}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: transfer
+        hbm2ddl:
+          create_namespaces: true
 
 axon:
   axonserver:
     servers: ${AXON_SERVER_SERVERS:localhost:8124}
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
+
+beneficiary:
+  service:
+    url: ${BENEFICIARY_SERVICE_URL:http://localhost:8081}
 
 management:
   endpoints:
