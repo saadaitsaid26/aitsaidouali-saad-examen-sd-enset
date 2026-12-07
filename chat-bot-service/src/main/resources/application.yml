@@ -1,9 +1,45 @@
 server:
   port: 8083
+  address: ${CHATBOT_BIND_ADDRESS:127.0.0.1}
 
 spring:
   application:
     name: chat-bot-service
+  ai:
+    model:
+      chat: none
+      embedding: none
+      image: none
+      audio:
+        transcription: none
+        speech: none
+      moderation: none
+    mcp:
+      server:
+        name: banking-read-only
+        version: 1.0.0
+        type: SYNC
+        protocol: STREAMABLE
+        instructions: Consultation uniquement des bénéficiaires et virements. Aucune modification.
+        tool-callback-converter: false
+        capabilities:
+          tool: true
+          resource: false
+          prompt: false
+          completion: false
+        streamable-http:
+          mcp-endpoint: /mcp
+
+beneficiary:
+  service:
+    url: ${BENEFICIARY_SERVICE_URL:http://localhost:8081}
+transfer:
+  service:
+    url: ${TRANSFER_SERVICE_URL:http://localhost:8082}
+
+chatbot:
+  mcp:
+    server-url: ${CHATBOT_MCP_SERVER_URL:http://127.0.0.1:${server.port}}
 
 management:
   endpoints:
