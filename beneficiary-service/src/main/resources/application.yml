@@ -4,10 +4,27 @@ server:
 spring:
   application:
     name: beneficiary-service
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:banking}?currentSchema=beneficiary
+    username: ${POSTGRES_USER:banking}
+    password: ${POSTGRES_PASSWORD:banking}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: beneficiary
+        hbm2ddl:
+          create_namespaces: true
 
 axon:
   axonserver:
     servers: ${AXON_SERVER_SERVERS:localhost:8124}
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
 
 management:
   endpoints:
