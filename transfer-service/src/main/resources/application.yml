@@ -1,0 +1,16 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: transfer-service
+
+axon:
+  axonserver:
+    servers: ${AXON_SERVER_SERVERS:localhost:8124}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

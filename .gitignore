@@ -1,0 +1,35 @@
+# Java / Maven
+target/
+*.class
+*.jar
+!/.mvn/wrapper/maven-wrapper.jar
+*.log
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+# Node (Angular / React)
+node_modules/
+dist/
+.angular/
+# Données locales (PostgreSQL, Axon Server)
+/data/
+/events/
+/axonserver-data/
+# Secrets et temporaires
+.env
+.env.*
+!.env.example
+*.tmp
+*.bak
+*.orig
+*.swp
+*~
+nohup.out
+# Kit de l'examen et énoncé (hors repo)
+.kit/
+.opencode/
+AGENTS.md
+opencode.jsonc
+Examen*.pdf
